@@ -47,6 +47,12 @@ title: 日産分析ノート
 <span class="d">どの工場から、どの海を越えて出ていくのか。生産地と仕向地を大圏コースで結んだ世界地図。日本発が右ハンドル圏の外へ出ていること、太平洋を渡る線に15%の値札が付いていること、e-POWERの心臓を運ぶ緑の線が一本しかないこと、そして鄭州発の紫の線が一気に5本へ増えたこと。</span>
 </a>
 
+<a class="tile" href="shatai_dividend.html">
+<span class="chip">Dividend</span><span class="arw">→</span>
+<span class="t">日産車体（7222）の配当 ── 払える額と払わない理由</span>
+<span class="d">16期で減配ゼロ、赤字でも配当性向431.9%でも13円。守られてきたのは配当性向ではなくDOE約1%だった。2026年に明文化された「配当性向30%以上」、期末「未定」の原文の理由（中東・湘南）、分配可能額と<strong>リース返済込みFCF</strong>、特別配当提案の議決権（日産を除く賛成は約72%）、日産のネットキャッシュ目標から見た動機、同業比較、EPS×配当性向のシナリオと<strong>利益半減でも減配しないDPS上限</strong>。</span>
+</a>
+
 <a class="tile" href="launches.html">
 <span class="chip">Launch</span><span class="arw">→</span>
 <span class="t">グローバル投入カレンダー</span>

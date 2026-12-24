@@ -48,7 +48,7 @@ body::before{ /* グリッドを薄める */
 body::after{ /* スキャンライン */
   content:"";position:fixed;inset:0;z-index:60;pointer-events:none;mix-blend-mode:overlay;
   background:repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 3px)}
-.wrap{max-width:43rem;margin:0 auto;padding:0 1.35rem;position:relative}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.35rem;position:relative}
 .wide .wrap{max-width:70rem}
 
 /* ---------- 読書プログレス ---------- */
@@ -244,6 +244,39 @@ footer.site a{color:var(--muted)}
   letter-spacing:.12em;text-decoration:none;color:var(--faint)}
 .totop:hover{color:var(--cy)}
 .eof{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--rule2);margin-top:1.2rem}
+
+/* ---------- 横幅（wide ダッシュボード） ---------- */
+@media (min-width:96rem){
+  .wide .wrap,
+  .wide header.site .wrap,
+  .wide footer.site .wrap{max-width:84rem}
+}
+
+/* ---------- 記事内の幅広要素（64rem 以上で中央に突き出す） ---------- */
+main{container-type:inline-size} /* 100cqw＝main の幅（スクロールバーを含まない） */
+@media (min-width:64rem){
+  body:not(.wide) main > .wrap > :is(.scroll,.cards,.strip,.tiles,.ctrl,figure),
+  body:not(.wide) main > .wrap > p:has(> img:only-child){
+    --bw:min(68rem,calc(100cqw - 2.7rem));
+    width:var(--bw);
+    margin-left:calc((100% - var(--bw)) / 2);
+  }
+}
+
+/* ---------- サイド目次（100rem 以上で右余白に固定） ---------- */
+.toc-side{display:none}
+@media (min-width:100rem){
+  .toc-side{display:block;position:fixed;top:4.5rem;
+    left:calc(50% + 35.5rem);width:min(15rem,calc(50% - 37rem));
+    max-height:calc(100vh - 6.5rem);overflow-y:auto;
+    font-size:.78rem;line-height:1.5;border-left:1px solid var(--rule2);padding-left:1.1rem}
+}
+.toc-side a{display:block;color:var(--muted);text-decoration:none;padding:.22rem 0}
+.toc-side a:hover{color:var(--fg)}
+.toc-side a.on{color:var(--cy)}
+.toc-side a .n{font-family:var(--mono);color:var(--faint);margin-right:.5em}
+.toc-side a.on .n{color:var(--cy)}
+main > .wrap > h2{scroll-margin-top:4.5rem}
 </style>
 </head>
 <body class="{% if page.wide %}wide{% endif %}">
@@ -309,6 +342,37 @@ document.querySelectorAll('main table').forEach(function(t){
   function upd(){var h=document.documentElement,max=(h.scrollHeight-h.clientHeight);
     bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';}
   addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+})();
+(function(){ // サイド目次（記事ページのみ）
+  if(document.body.classList.contains('wide')) return;
+  if(document.querySelector('main .hero')) return;      // index は除外
+  var heads=[].filter.call(document.querySelectorAll('main > .wrap > h2'),function(h){
+    var p=h.previousElementSibling;
+    return !(p&&p.tagName==='H1')&&h.textContent.trim(); // h1 直後の副題 h2 は除外
+  });
+  if(heads.length<3) return;
+  var nav=document.createElement('nav'); nav.className='toc-side';
+  var links=[],idx={};
+  heads.forEach(function(h,i){
+    if(!h.id) h.id='sec-'+(i+1);                       // 既存 id（toc1 等）は再利用
+    idx[h.id]=i;
+    var a=document.createElement('a'); a.href='#'+h.id;
+    var n=document.createElement('span'); n.className='n'; n.textContent=String(i+1).padStart(2,'0');
+    a.appendChild(n); a.appendChild(document.createTextNode(h.textContent.trim()));
+    nav.appendChild(a); links.push(a);
+  });
+  document.body.appendChild(nav);
+  var active=-1;
+  function paint(i){ if(i===active) return; active=i;
+    links.forEach(function(a,j){a.className=j===i?'on':''}); }
+  paint(0);
+  if(!window.IntersectionObserver) return;
+  var io=new IntersectionObserver(function(es){
+    var hit=-1;
+    es.forEach(function(e){ if(e.isIntersecting&&idx[e.target.id]>hit) hit=idx[e.target.id]; });
+    if(hit>-1) paint(hit);
+  },{rootMargin:'-4.5rem 0px -60% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h)});
 })();
 </script>
 </body>
